@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feriados</title>
+</head>
+<body>
+    
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        #feriados {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        #feriados ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        #feriados li {
+            background-color: #f0f0f0;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #feriados li strong {
+            color: #007BFF;
+        }
+
+    </style>
+    
+    <h1>Feriados Nacionais</h1>
+    <div id="feriados"></div>
+
+    <script>
+        window.onload = async function() {
+            try {
+                const resposta = await fetch('https://brasilapi.com.br/api/feriados/v1/2024');
+                const feriados = await resposta.json();
+                const feriadosDiv = document.getElementById('feriados');
+                
+                if (feriados.length === 0) {
+                    feriadosDiv.innerHTML = "<p>Nenhum feriado encontrado para este ano.</p>";
+                    return;
+                }
+
+                let listaFeriados = "<ul>";
+                feriados.forEach(feriado => {
+                    listaFeriados += `<li><strong>${feriado.date}</strong>: ${feriado.name} (${feriado.type})</li>`;
+                });
+                listaFeriados += "</ul>";
+
+                feriadosDiv.innerHTML = listaFeriados;
+            } catch (erro) {
+                console.error("Erro ao carregar feriados", erro);
+                document.getElementById('feriados').innerHTML = "<p>Erro ao carregar os feriados. Tente novamente mais tarde.</p>";
+            }
+        }
+    </script>
+    
+</body>
+</html>
